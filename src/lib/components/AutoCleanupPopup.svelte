@@ -13,7 +13,8 @@
 	let { appId, isOwner } = $props();
 	let days = $state(90);
 	let isEnabled = $state(false);
-	let confirmOpen = $state(false);
+	let enableConfirmOpen = $state(false);
+	let disableConfirmOpen = $state(false);
 
 	async function fetchCurrentConfig() {
 		try {
@@ -30,6 +31,7 @@
 			});
 
 			const data = await response.json();
+			enableConfirmOpen = disableConfirmOpen = false;
 
 			if (data.days !== null) {
 				days = data.days;
@@ -76,7 +78,7 @@
 
 			toast.success("Auto-cleanup enabled successfully");
 			isEnabled = true;
-			confirmOpen = false;
+			enableConfirmOpen = false;
 		} catch (error) {
 			toast.error(error.message);
 		}
@@ -98,7 +100,7 @@
 
 			toast.success("Auto-cleanup disabled successfully");
 			isEnabled = false;
-			confirmOpen = false;
+			disableConfirmOpen = false;
 		} catch (error) {
 			toast.error(error.message);
 		}
@@ -152,8 +154,8 @@
 				</div>
 			</div>
 
-			<AlertDialog.Root bind:open={confirmOpen}>
-				{#if isEnabled}
+			{#if isEnabled}
+				<AlertDialog.Root bind:open={disableConfirmOpen}>
 					<AlertDialog.Trigger class={buttonVariants({ variant: "destructive" })}>
 						<PowerOff size={16} class="mr-2" />Disable Auto-Cleanup
 					</AlertDialog.Trigger>
@@ -167,7 +169,9 @@
 							<AlertDialog.Action onclick={disableAutoCleanup}>Disable</AlertDialog.Action>
 						</AlertDialog.Footer>
 					</AlertDialog.Content>
-				{:else}
+				</AlertDialog.Root>
+			{:else}
+				<AlertDialog.Root bind:open={enableConfirmOpen}>
 					<AlertDialog.Trigger class={buttonVariants({ variant: "default" })}>
 						<Power size={16} class="mr-2" />Enable Auto-Cleanup
 					</AlertDialog.Trigger>
@@ -184,8 +188,8 @@
 							<AlertDialog.Action onclick={enableAutoCleanup}>Enable</AlertDialog.Action>
 						</AlertDialog.Footer>
 					</AlertDialog.Content>
-				{/if}
-			</AlertDialog.Root>
+				</AlertDialog.Root>
+			{/if}
 		</div>
 	</Dialog.Content>
 </Dialog.Root>
