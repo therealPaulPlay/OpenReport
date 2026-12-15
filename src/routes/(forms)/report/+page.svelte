@@ -55,9 +55,6 @@
 				the owner about this.
 			</Dialog.Description>
 		</Dialog.Header>
-		<Dialog.Footer>
-			<Dialog.Cancel>Ok</Dialog.Cancel>
-		</Dialog.Footer>
 	</Dialog.Content>
 </Dialog.Root>
 
