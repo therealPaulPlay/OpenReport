@@ -32,12 +32,6 @@
 	let captchaVisible = $state(false);
 	let captchaToken = $state();
 
-	$effect(() => {
-		if (captchaVisible) {
-			renderCaptcha("#captchaContainer", window.onReportTurnstile);
-		}
-	});
-
 	if (typeof window !== "undefined") {
 		window.onReportTurnstile = async function (token) {
 			captchaVisible = false;
@@ -83,7 +77,7 @@
 		<Dialog.Header>
 			<Dialog.Title>Captcha</Dialog.Title>
 		</Dialog.Header>
-		<div id="captchaContainer" class="min-h-20 flex items-center" transition:blur>
+		<div id="captchaContainer" class="min-h-20 flex items-center" transition:blur {@attach (node) => renderCaptcha(node, window.onReportTurnstile)}>
 			<!-- Captcha will be loaded here -->
 		</div>
 	</Dialog.Content>
